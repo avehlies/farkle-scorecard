@@ -1,6 +1,6 @@
 # Farkle scorecard
 
-The whole app is `index.html`: plain HTML, CSS and JavaScript, with no build step. The container serves it with nginx.
+A score keeper for the dice game Farkle, built with Svelte, TypeScript and Vite. It builds to static files, which the container serves with nginx.
 
 ## Run it
 
@@ -16,7 +16,22 @@ Or with plain Docker:
 Open http://localhost:8080, or `http://<server address>:8080` from another device on your network.
 To use another port, change the `8080` on the left of `8080:80`.
 
-After editing `index.html`, run the build command again.
+The image builds the app itself, so the server needs only Docker. After changing the code, run the build command again.
+
+## Work on it
+
+You need Node 22.12 or newer.
+
+    npm install
+    npm run dev      # local server that updates as you edit
+    npm test         # tests for the scoring rules
+    npm run build    # type check, then build into dist/
+    npm run preview  # serve the built files
+
+- `src/lib/rules.ts`: the scoring rules, with no user interface code
+- `src/lib/scorecard.svelte.ts`: the current game and everything you can do to it, including undo
+- `src/lib/storage.ts`: saving and loading in the browser
+- `src/components/`: the parts of the page
 
 ## Good to know
 

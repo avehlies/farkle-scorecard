@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#cf2e22, #3d0d0b);
+  --on: #fff6e6;
+  --card: light-dark(#fff9ec, #24100e);
+  --ink: light-dark(#26100c, #fff1dc);
+  --soft: light-dark(#76534a, #cfaea2);
+  --line: light-dark(#ead9bf, #4d2a25);
+  --key: light-dark(#f6e8cd, #3a1c18);
+  --sun: #ffc93c;
+  --night: #26100c;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--on);
+  font: 16px/1.45 Rubik, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+  padding: 0 14px;
+  background: var(--key);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.go {
+  background: var(--sun);
+  color: var(--night);
+  font-weight: 700;
+}
+
+input,
+select {
+  background: light-dark(#fff, #160807);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  padding: 0 12px;
+  width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.card :focus-visible {
+  outline-color: light-dark(#a3170d, var(--sun));
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+form button {
+  flex: none;
+}
+
+.card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.soft {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
